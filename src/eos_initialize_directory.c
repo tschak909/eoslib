@@ -14,7 +14,8 @@
 unsigned char eos_initialize_directory(unsigned char dev, unsigned char dirsize, unsigned short mediumsize, const char *volumename)
 {
   Z80_registers r;
-
+  char temp[255];
+  
 // 6298 ;***************************************************************************
 // 6299 ;*
 // 6300 ;*      __INIT_TP_DIR   INITIALIZES THE TAPE DIRECTORY
@@ -37,12 +38,14 @@ unsigned char eos_initialize_directory(unsigned char dev, unsigned char dirsize,
 // 6317 ;*
 // 6631 ;***************************************************************************
 
-  volumename[strlen(volumename)-1]=0x03;
+  strncpy(temp, volumename, strlen(volumename));
+
+  temp[strlen(volumename)-1]=0x03;
   
   r.Bytes.A = dev;
   r.Bytes.C = dirsize;
   r.UWords.DE = mediumsize;
-  r.UWords.HL = volumename;
+  r.UWords.HL = temp;
 
     
   AsmCall(0xFCBD,&r,REGS_ALL,REGS_ALL);
